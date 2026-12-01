@@ -1,0 +1,41 @@
+name: Atualizar painel
+
+on:
+  schedule:
+    - cron: "37 11,19 * * *"   # 8h37 e 16h37 no horário de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: atualizar-painel
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    env:
+      PAINEL_SENHA: ${{ secrets.PAINEL_SENHA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet cryptography
+      - name: Baixar vendas (Shotgun e Ticketmaster)
+        run: python3 -I scripts/fetch.py /tmp/raw
+        env:
+          SHOTGUN_TOKEN: ${{ secrets.SHOTGUN_TOKEN }}
+          CROWDER_KEY: ${{ secrets.CROWDER_KEY }}
+      - name: Recalcular o painel
+        run: |
+          mkdir -p /tmp/out
+          python3 scripts/cofre.py abrir data/manual.enc.json /tmp/manual.json
+          python3 -I scripts/build.py /tmp/raw /tmp/out "$(TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M)"
+          python3 -I scripts/bundle.py /tmp/out /tmp/manual.json
+          python3 scripts/cofre.py fechar /tmp/out/bundle.json data/bundle.enc.json
+      - name: Publicar
+        run: |
+          git config user.name "Atualização automática"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/bundle.enc.json
+          git diff --cached --quiet || (git commit -m "Atualiza dados do painel" && git push)
