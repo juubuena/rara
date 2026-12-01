@@ -1,22 +1,23 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Share+Tech+Mono&family=Cinzel:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Share+Tech+Mono&family=Cinzel:wght@400;500;700;900&family=Oxanium:wght@400;500;600&display=swap');
 /* Layout: header institucional fixo no topo + três abas (Geral institucional, Alto Verão pôr do sol, CarnaRARA céu de Carnaval), cada uma com hero de pôster, KPIs em grade e gráficos em cartões. */
 #dash-root { --dash-gutter: 0; }
 .rara {
   --mono: 'Share Tech Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --round: 'Quicksand', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --cinzel: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --carna: 'Oxanium', 'Quicksand', system-ui, sans-serif;
   --night: #0c0710; --ink: #f4eff8;
   --c-av: #ff8a1f; --c-av2: #ffc061; --c-carna: #35c65f; --c-carna2: #ffd60a; --c-pink: #ff4d94; --c-blue: #4a5bff; --c-magenta: #ff2e88;
   font-family: var(--round); font-weight: 500; font-size: 15px; color: #16131a; background: #ffffff; color-scheme: light;
   --flyer-pink: #d9879b; --flyer-blue: #1f4fd8; --flyer-lime: #c6e23a; --ink-2: #16131a;
 }
 .rara .tab { --bg: #ffffff; --panel: #ffffff; --line: #e3e0e8; --fg: #16131a; --muted: #625c6b; --acc: #1f4fd8; --acc2: #d23f78; background: var(--bg); color: var(--fg); color-scheme: light; }
-.rara .t-av, .rara .t-carna { color-scheme: dark; }
+.rara .t-av { color-scheme: dark; }
 .rara .t-av { --bg: #140a05; --panel: #20120a; --line: #42271350; --line: #43281a; --fg: #fff3e6; --muted: #d4b08e; --acc: #ff8a1f; --acc2: #ffc061; }
-.rara .t-carna { --bg: #051226; --panel: #0a1d3a; --line: #1b3c68; --fg: #f2f8ff; --muted: #a6bfdf; --acc: #35c65f; --acc2: #ffd60a; }
+.rara .t-carna { --bg: #faf9f6; --panel: #ffffff; --line: #e4e0d6; --fg: #10201a; --muted: #66706a; --acc: #138a3e; --acc2: #b8860b; --c-carna: #138a3e; --c-carna2: #d9a400; --c-pink: #c2306b; color-scheme: light; }
 
 .r-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: #ffffff; border-bottom: 1px solid #16131a; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
 .r-logo { font-family: var(--round); font-weight: 600; line-height: .86; font-size: 15px; letter-spacing: .02em; color: #16131a; text-align: center; }
@@ -48,18 +49,35 @@
 .t-geral .h-title { font-family: var(--mono); font-weight: 400; letter-spacing: .02em; }
 .t-geral .kpi, .t-geral .card { border-color: #16131a; border-radius: 0; }
 .t-geral .k-lbl { color: #16131a; } .t-geral .k-lbl i { color: var(--acc2); }
-.t-geral .kpi:nth-child(4n+1) { box-shadow: inset 0 4px 0 var(--flyer-blue); } .t-geral .kpi:nth-child(4n+2) { box-shadow: inset 0 4px 0 var(--flyer-pink); }
-.t-geral .kpi:nth-child(4n+3) { box-shadow: inset 0 4px 0 var(--flyer-lime); } .t-geral .kpi:nth-child(4n+4) { box-shadow: inset 0 4px 0 #ff7a1a; }
+.g-row { display: grid; gap: 10px; }
+.g-row-h { font: 13px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #16131a; border-bottom: 1px solid #16131a; padding-bottom: 6px; }
+.kpis.k4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.kpis.k3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.t-geral .kpi.cc { border: 0; color: #fff; }
+.t-geral .kpi.cc .k-lbl, .t-geral .kpi.cc .k-val, .t-geral .kpi.cc .k-sub, .t-geral .kpi.cc .k-sub b { color: #fff; }
+.t-geral .kpi.cc .k-sub { opacity: .92; }
+.t-geral .kpi.cc .bar { background: rgba(255,255,255,.28); }
+.t-geral .kpi.c-blue { background: #1f4fd8; } .t-geral .kpi.c-green { background: #138a3e; } .t-geral .kpi.c-orange { background: #e8590c; } .t-geral .kpi.c-pink { background: #c2306b; } .t-geral .kpi.c-purple { background: #6a3fc4; } .t-geral .kpi.c-yellow { background: #b57d00; }
+.agenda-wrap { overflow-x: auto; }
+table.agenda { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.agenda th { text-align: left; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #625c6b; padding: 8px; border-bottom: 1px solid #16131a; }
+table.agenda td { padding: 12px 8px; border-bottom: 1px solid #e3e0e8; white-space: nowrap; }
+table.agenda td.when { font: 15px var(--mono); }
+table.agenda td.when span { background: #16131a; color: #fff; padding: 3px 8px; }
+table.agenda td.n, table.agenda th.n { text-align: right; font-family: var(--mono); }
 .t-geral .seg { border-color: #16131a; border-radius: 0; } .t-geral .seg button { border-radius: 0; } .t-geral .seg button.on { background: #16131a; color: #fff; }
 .t-geral .bar { background: #ece9f0; }
 .t-geral .count-loose.av b { color: #f06a00; } .t-geral .count-loose.carna b { color: #1f9e47; }
 .t-geral .count-loose span { color: #16131a; }
 .h-av { background: linear-gradient(180deg, #ffad4a 0%, #f07a17 38%, #b84a0b 72%, #3a1604 100%); color: #fff; }
-.h-carna { background: #1679d6; color: #fff; min-height: clamp(380px, 52vw, 520px); display: grid; }
-.h-carna .carna-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; }
-.h-carna::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #1a7fdc 0%, rgba(26,127,220,.88) 22%, rgba(26,127,220,0) 55%), linear-gradient(0deg, rgba(5,18,38,.85) 0%, rgba(5,18,38,0) 30%); z-index: 1; }
-.h-carna .r-in { z-index: 2; min-height: inherit; align-content: space-between; text-align: center; justify-items: center; width: 100%; box-sizing: border-box; }
-.h-carna .hero-row { width: 100%; }
+.h-carna { background: #faf9f6; color: #10201a; border-bottom: 1px solid #e4e0d6; }
+.h-carna .r-in { padding-block: 40px 34px; }
+.carna-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 48px; align-items: center; }
+.carna-medal { position: relative; width: clamp(170px, 24vw, 270px); aspect-ratio: 1; justify-self: end; }
+.carna-medal::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid #b8860b; }
+.carna-medal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.carna-irid { height: 3px; width: min(320px, 70%); background: linear-gradient(90deg, #138a3e, #1f8fd6, #6a3fc4, #c2306b, #e0a100); margin-block: 6px 2px; }
+@media (max-width: 640px) { .carna-grid { grid-template-columns: 1fr; } .carna-medal { justify-self: start; order: -1; width: 150px; } }
 .eyebrow { font: 12px var(--mono); letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
 .h-title { font-family: var(--round); font-weight: 600; font-size: clamp(28px, 5vw, 48px); line-height: 1.02; margin: 0; text-wrap: balance; }
 .h-lede { font-size: 17px; max-width: 62ch; margin: 0; line-height: 1.5; }
@@ -69,12 +87,17 @@
 .av-sub { font: clamp(13px, 2vw, 17px) var(--mono); letter-spacing: .55em; line-height: 1.5; }
 .av-line { font: 13px var(--mono); letter-spacing: .12em; opacity: .92; max-width: 62ch; }
 .av-mtn { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
-.carna-head { display: grid; gap: 6px; justify-items: center; text-shadow: 0 2px 18px rgba(0,40,90,.35); }
-.carna-date { font: 700 clamp(18px, 2.6vw, 26px) var(--cinzel); letter-spacing: .04em; }
-.carna-title { font: 500 clamp(34px, 7.4vw, 76px)/1 var(--cinzel); letter-spacing: .06em; margin: 0; }
-.carna-sub { font: 900 clamp(16px, 2.8vw, 28px) var(--cinzel); letter-spacing: .01em; }
-.carna-city { font: 700 clamp(12px, 1.6vw, 16px) var(--cinzel); letter-spacing: .06em; }
-.h-carna .countdown b, .h-carna .countdown span { font-family: var(--cinzel); font-weight: 700; }
+.carna-head { display: grid; gap: 8px; justify-items: start; }
+.carna-kicker { font: 700 clamp(12px, 1.4vw, 15px) var(--cinzel); letter-spacing: .08em; color: #66706a; }
+.carna-date { font: 600 clamp(20px, 2.6vw, 28px)/1 var(--carna); letter-spacing: .06em; }
+.carna-title { font: 400 clamp(36px, 7vw, 78px)/1 var(--carna); letter-spacing: .07em; margin: 0; }
+.carna-sub { font: 900 clamp(15px, 2.2vw, 24px) var(--cinzel); letter-spacing: .01em; }
+.carna-city { font: 12px var(--mono); letter-spacing: .28em; text-transform: uppercase; color: #66706a; }
+.h-carna .countdown { color: #10201a; } .h-carna .countdown b { font: 500 clamp(36px, 5vw, 52px)/1 var(--carna); color: #138a3e; } .h-carna .countdown span { font-family: var(--carna); letter-spacing: .2em; }
+.t-carna .kpi, .t-carna .card { border-radius: 2px; box-shadow: 0 1px 0 rgba(16,32,26,.04); }
+.t-carna .k-val { font-family: var(--carna); font-weight: 500; letter-spacing: .03em; }
+.t-carna .k-lbl i { color: #b8860b; } .t-carna .slashes { color: #b8860b; }
+.t-carna .bar { background: #ece8de; }
 .countdown { display: flex; align-items: baseline; gap: 10px; font-family: var(--mono); }
 .countdown b { font: 400 clamp(36px, 6vw, 56px)/1 var(--mono); }
 .countdown span { letter-spacing: .3em; font-size: 13px; }
@@ -83,7 +106,7 @@
 .count-loose b { font: 400 clamp(46px, 6vw, 64px)/1 var(--mono); color: var(--acc); font-variant-numeric: tabular-nums; }
 .count-loose span { font: 13px var(--mono); letter-spacing: .28em; text-transform: uppercase; color: var(--fg); }
 .count-loose.av b { color: var(--c-av); } .count-loose.carna b { color: var(--c-carna); }
-.t-carna .count-loose b { font-family: var(--cinzel); font-weight: 700; } .t-carna .count-loose span { font-family: var(--cinzel); font-weight: 700; letter-spacing: .12em; }
+.t-carna .count-loose b { font-family: var(--carna); font-weight: 500; color: #138a3e; } .t-carna .count-loose span { font-family: var(--carna); letter-spacing: .16em; color: #10201a; }
 .hero-row { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; justify-content: space-between; }
 
 /* KPIs */
@@ -160,43 +183,51 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
         <div class="eyebrow">/ Temporada 26–27 / Painel de vendas /</div>
         <h1 class="h-title">Alto Verão e CarnaRARA</h1>
         <p class="h-lede">A temporada soma <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Total">—</b> em ingressos pagos, com <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Total">—</b> ingressos vendidos. Nas últimas 24h entraram <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=Total">—</b> ingressos.</p>
-        <div class="flyers" aria-label="Flyers de edições da RARA">
-          <figure><img src="assets/flyer_cristal.jpg" alt="Flyer RARA com cristal colorido, Derrick Carter, 2015"><figcaption>1# RARA // Derrick Carter</figcaption></figure>
-          <figure><img src="assets/flyer_aranha.jpg" alt="Flyer RARA com aranha-pavão, Phil Weeks"><figcaption>3# RARA // Phil Weeks</figcaption></figure>
-          <figure><img src="assets/flyer_besouro.jpg" alt="Flyer RARA + Gop Tun com besouro, Steve Bug"><figcaption>6# RARA + Gop Tun // Steve Bug</figcaption></figure>
-          <figure><img src="assets/flyer_ave.jpg" alt="Flyer RARA com ave branca em fundo azul, Mark Farina"><figcaption>8# RARA // Mark Farina</figcaption></figure>
-          <figure><img src="assets/flyer_gata.jpg" alt="Flyer RARA com gata siamesa em fundo rosa, Miss Kittin"><figcaption>9# RARA // Miss Kittin</figcaption></figure>
-        </div>
       </div>
     </div>
     <div class="r-in r-body">
       <div class="count-row" id="g-dias"><div class="count-loose av"><b data-draw="dias" data-evento="Alto Verão">—</b><span>// dias até o Alto Verão · 27.12</span></div><div class="count-loose carna"><b data-draw="dias" data-evento="CarnaRARA">—</b><span>// dias até o CarnaRARA · 09.02</span></div></div>
-      <div class="kpis" id="g-kpis">
-        <div class="kpi" id="g-k-receita"><span class="k-lbl"><i>01#</i> Receita total</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Total">—</b>
-          <span class="k-sub"><span class="dot" style="background:var(--c-av)"></span>Alto Verão <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Alto Verão">—</b><br><span class="dot" style="background:var(--c-carna)"></span>CarnaRARA <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=CarnaRARA">—</b></span></div>
-        <div class="kpi" id="g-k-rec-carna"><span class="k-lbl"><i>02#</i> Receita CarnaRARA</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=CarnaRARA">—</b>
-          <span class="k-sub">Friends &amp; Family <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ff_ingressos" data-where="evento=CarnaRARA">—</b> ingressos<br>Venda normal <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="normal_ingressos" data-where="evento=CarnaRARA">—</b> ingressos</span></div>
-        <div class="kpi" id="g-k-rec-av"><span class="k-lbl"><i>03#</i> Receita Alto Verão</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Alto Verão">—</b>
+      <div class="g-row" id="g-receita">
+        <div class="g-row-h">/ Receita /</div>
+        <div class="kpis k4">
+        <div class="kpi cc c-blue" id="g-k-receita"><span class="k-lbl">01# Receita total</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Total">—</b>
+          <span class="k-sub">Alto Verão <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Alto Verão">—</b><br>CarnaRARA <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=CarnaRARA">—</b></span></div>
+        <div class="kpi cc c-green" id="g-k-rec-carna"><span class="k-lbl">02# Receita CarnaRARA</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=CarnaRARA">—</b>
+          <span class="k-sub">Friends &amp; Family <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ff_receita" data-where="evento=CarnaRARA">—</b><br>Venda normal <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="normal_receita" data-where="evento=CarnaRARA">—</b></span></div>
+        <div class="kpi cc c-orange" id="g-k-rec-av"><span class="k-lbl">03# Receita Alto Verão</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Alto Verão">—</b>
           <span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Alto Verão">—</b> ingressos</span></div>
-        <div class="kpi" id="g-k-ing"><span class="k-lbl"><i>04#</i> Ingressos vendidos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Total">—</b>
-          <span class="k-sub"><span class="dot" style="background:var(--c-av)"></span>Alto Verão <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Alto Verão">—</b><br><span class="dot" style="background:var(--c-carna)"></span>CarnaRARA <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b> pagos</span></div>
-        <div class="kpi" id="g-k-ing-av"><span class="k-lbl"><i>05#</i> Ingressos Alto Verão</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Alto Verão">—</b>
+        <div class="kpi cc c-pink" id="g-k-24h"><span class="k-lbl">04# Receita nas últimas 24h</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ult24_receita" data-where="evento=Total">—</b>
+          <span class="k-sub">Alto Verão <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ult24_receita" data-where="evento=Alto Verão">—</b><br>CarnaRARA <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ult24_receita" data-where="evento=CarnaRARA">—</b></span></div>
+        </div>
+      </div>
+
+      <div class="g-row" id="g-ingressos">
+        <div class="g-row-h">/ Ingressos vendidos /</div>
+        <div class="kpis k3">
+        <div class="kpi cc c-blue" id="g-k-ing"><span class="k-lbl">05# Ingressos vendidos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Total">—</b>
+          <span class="k-sub">Alto Verão <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Alto Verão">—</b> · CarnaRARA <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b><br>Últimas 24h <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=Total">—</b></span></div>
+        <div class="kpi cc c-orange" id="g-k-ing-av"><span class="k-lbl">06# Ingressos Alto Verão</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Alto Verão">—</b>
           <div class="bar" data-draw="capbar" data-evento="Alto Verão"></div>
           <span class="k-sub">Early Access <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="early_access" data-where="evento=Alto Verão">—</b> · All Night Long <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="all_night_long" data-where="evento=Alto Verão">—</b><br>Faltam <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="faltam" data-where="evento=Alto Verão">—</b> para o sold out (2.500)</span></div>
-        <div class="kpi" id="g-k-ing-carna"><span class="k-lbl"><i>06#</i> Ingressos CarnaRARA</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b>
+        <div class="kpi cc c-green" id="g-k-ing-carna"><span class="k-lbl">07# Ingressos CarnaRARA</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b>
           <div class="bar" data-draw="capbar" data-evento="CarnaRARA"></div>
           <span class="k-sub">Early Access <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="early_access" data-where="evento=CarnaRARA">—</b> · All Night Long <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="all_night_long" data-where="evento=CarnaRARA">—</b> · Backstage <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="backstage" data-where="evento=CarnaRARA">—</b><br>Faltam <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="faltam" data-where="evento=CarnaRARA">—</b> para o sold out (10.000 pagos)</span></div>
-        <div class="kpi" id="g-k-fp"><span class="k-lbl"><i>07#</i> Freepass CarnaRARA</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass" data-where="evento=CarnaRARA">—</b>
-          <span class="k-sub"><span class="dot" style="background:var(--c-pink)"></span>Feminino <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_feminino" data-where="evento=CarnaRARA">—</b> · <span class="dot" style="background:var(--c-carna2)"></span>Unissex <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_unissex" data-where="evento=CarnaRARA">—</b></span></div>
-        <div class="kpi" id="g-k-leva"><span class="k-lbl"><i>08#</i> Próxima leva de Freepass</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b>
-          <span class="k-sub">às <b data-draw="kpi" data-fmt="txt" data-source="proximos" data-field="hora" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b>, em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b> dias · previsto no cronograma</span></div>
-        <div class="kpi" id="g-k-virada"><span class="k-lbl"><i>09#</i> Próxima virada de lote</span>
-          <div class="k-two"><div><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=Alto%20Ver%C3%A3o%7CVirada%20de%20lote">—</b><span class="k-sub">Alto Verão</span></div><div><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CVirada%20de%20lote">—</b><span class="k-sub">CarnaRARA</span></div></div>
-          <span class="note">Previsto no cronograma, às 23h59</span></div>
-        <div class="kpi" id="g-k-lineup"><span class="k-lbl"><i>10#</i> Anúncio de lineup</span>
-          <div class="k-two"><div><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=Alto%20Ver%C3%A3o%7CAn%C3%BAncio%20de%20lineup">—</b><span class="k-sub">Alto Verão · em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=Alto%20Ver%C3%A3o%7CAn%C3%BAncio%20de%20lineup">—</b> dias</span></div><div><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CAn%C3%BAncio%20de%20lineup">—</b><span class="k-sub">CarnaRARA · em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CAn%C3%BAncio%20de%20lineup">—</b> dias</span></div></div></div>
-        <div class="kpi" id="g-k-24h"><span class="k-lbl"><i>11#</i> Últimas 24h</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ult24_receita" data-where="evento=Total">—</b>
-          <span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=Total">—</b> ingressos · Alto Verão <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=Alto Verão">—</b> · CarnaRARA <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=CarnaRARA">—</b></span></div>
+        </div>
+      </div>
+
+      <div class="g-row" id="g-freepass">
+        <div class="g-row-h">/ Freepass CarnaRARA /</div>
+        <div class="kpis k3">
+        <div class="kpi cc c-purple" id="g-k-fp"><span class="k-lbl">08# Freepass emitidos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass" data-where="evento=CarnaRARA">—</b><span class="k-sub">Não conta como ingresso pago</span></div>
+        <div class="kpi cc c-pink" id="g-k-fp-fem"><span class="k-lbl">09# Feminino</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_feminino" data-where="evento=CarnaRARA">—</b><span class="k-sub">Freepass feminino emitidos</span></div>
+        <div class="kpi cc c-yellow" id="g-k-fp-uni"><span class="k-lbl">10# Unissex</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_unissex" data-where="evento=CarnaRARA">—</b><span class="k-sub">Freepass unissex emitidos</span></div>
+        </div>
+      </div>
+
+      <div class="g-row" id="g-agenda">
+        <div class="g-row-h">/ Próximas datas /</div>
+        <div class="agenda-wrap"><table class="agenda" data-source="proximos" data-row-key="chave"><thead><tr><th data-field="data">Quando</th><th data-field="marco">O quê</th><th data-field="evento">Festa</th><th class="n" data-field="dias">Faltam</th></tr></thead><tbody data-draw="agenda"></tbody></table></div>
+        <span class="note">Datas do cronograma, com os ajustes informados pela Julia. Viradas às 23h59.</span>
       </div>
 
       <div class="grid2">
@@ -294,20 +325,23 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
   <!-- ================= CARNARARA ================= -->
   <section class="tab t-carna" id="carnarara" hidden>
     <div class="hero h-carna">
-      <img class="carna-bg" src="assets/carnarara27.jpg" alt="Calango do CarnaRARA 27 com cocar de penas verdes, amarelas e azuis numa ladeira do Rio">
       <div class="r-in">
-        <div class="carna-head">
-          <div class="carna-date">09.02.27</div>
-          <h1 class="carna-title">CARNARARA27</h1>
-          <div class="carna-sub">SETH TROXLER &amp; FRIENDS</div>
-          <div class="carna-city">RIO DE JANEIRO</div>
+        <div class="carna-grid">
+          <div class="carna-head">
+            <div class="carna-kicker">TERÇA-FEIRA DE CARNAVAL</div>
+            <div class="carna-date">09/02/27</div>
+            <h1 class="carna-title">CARNARARA27</h1>
+            <div class="carna-irid" aria-hidden="true"></div>
+            <div class="carna-sub">SETH TROXLER &amp; FRIENDS</div>
+            <div class="carna-city">Rio de Janeiro · Shotgun</div>
+            <div class="countdown"><b data-draw="dias" data-evento="CarnaRARA">—</b><span>// DIAS</span></div>
+          </div>
+          <div class="carna-medal"><img src="assets/calango_medalha.jpg" alt="Calango do CarnaRARA 27 com cocar de penas verdes, amarelas e azuis"></div>
         </div>
-        <div class="hero-row"><div class="eyebrow">Terça de Carnaval · Shotgun</div><div class="countdown"><b data-draw="dias" data-evento="CarnaRARA">—</b><span>// DIAS</span></div></div>
       </div>
     </div>
     <div class="r-in r-body">
       <p class="h-lede">O CarnaRARA tem <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b> ingressos pagos, <b data-draw="kpi" data-fmt="pct" data-source="resumo" data-field="ocupacao" data-where="evento=CarnaRARA">—</b> do limite de 10.000, e <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass" data-where="evento=CarnaRARA">—</b> Freepass emitidos.</p>
-      <div class="count-loose carna" id="c-dias"><b data-draw="dias" data-evento="CarnaRARA">—</b><span>// dias até o evento · terça 09.02.27</span></div>
       <div class="kpis">
         <div class="kpi" id="c-k-receita"><span class="k-lbl"><i>01#</i> Receita</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=CarnaRARA">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b> ingressos pagos</span></div>
         <div class="kpi" id="c-k-ing"><span class="k-lbl"><i>02#</i> Ingressos pagos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b>
@@ -378,7 +412,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
   const COLORS = {
     evento: { 'Alto Verão': '#ff7a1a', 'CarnaRARA': '#1fa34a' },
     'tipo:Alto Verão': { 'Early Access': '#ffc061', 'All Night Long': '#ff8a1f' },
-    'tipo:CarnaRARA': { 'Early Access': '#ffd60a', 'All Night Long': '#35c65f', 'Backstage': '#ff4d94' },
+    'tipo:CarnaRARA': { 'Early Access': '#d9a400', 'All Night Long': '#138a3e', 'Backstage': '#c2306b' },
     fp: { 'Feminino': '#e2588f', 'Unissex': '#f2b705' }
   };
   const ORDER = { evento: ['Alto Verão', 'CarnaRARA'], 'tipo:Alto Verão': ['Early Access', 'All Night Long'], 'tipo:CarnaRARA': ['Early Access', 'All Night Long', 'Backstage'], fp: ['Feminino', 'Unissex'] };
@@ -561,7 +595,10 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
     const d = dash.data('resumo'); el.replaceChildren();
     if (d.status !== 'ok') return;
     const r = d.data.find((x) => x.evento === el.dataset.evento); if (!r) return;
-    const parts = el.dataset.evento === 'Alto Verão' ? [['early_access', '#ffc061'], ['all_night_long', '#ff8a1f']] : [['early_access', '#ffd60a'], ['all_night_long', '#35c65f'], ['backstage', '#ff4d94']];
+    const onColor = !!el.closest('.cc');
+    const parts = el.dataset.evento === 'Alto Verão'
+      ? (onColor ? [['early_access', '#ffe0a3'], ['all_night_long', '#ffffff']] : [['early_access', '#ffc061'], ['all_night_long', '#ff8a1f']])
+      : (onColor ? [['early_access', '#ffe58a'], ['all_night_long', '#ffffff'], ['backstage', '#ffb3cf']] : [['early_access', '#d9a400'], ['all_night_long', '#138a3e'], ['backstage', '#c2306b']]);
     for (const [f, c] of parts) { const i = document.createElement('i'); i.style.width = Math.min(100, (r[f] / r.capacidade) * 100) + '%'; i.style.background = c; el.appendChild(i); }
     el.setAttribute('role', 'img'); el.setAttribute('aria-label', fPct(r.ocupacao) + ' do sold out');
   });
@@ -678,6 +715,17 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.chave);
       cell(tr, r.codigo); cell(tr, r.origem); if (both) cell(tr, r.evento);
       cell(tr, fInt(r.ingressos), 'n'); cell(tr, fBrl(r.receita), 'n'); cell(tr, r.desconto ? fBrl(r.desconto) : '—', 'n'); tb.appendChild(tr);
+    }
+  });
+  dash.draw('agenda', (tb) => {
+    const d = dash.data('proximos'); tb.replaceChildren();
+    if (d.status !== 'ok') { const tr = document.createElement('tr'); cell(tr, '—').colSpan = 4; tb.appendChild(tr); return; }
+    const rows = [...d.data].sort((a, b) => a.data.localeCompare(b.data) || a.evento.localeCompare(b.evento));
+    for (const r of rows) {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.chave);
+      const td = cell(tr, '', 'when'); const sp = document.createElement('span'); sp.textContent = fDateLong(r.data) + (r.hora ? ' · ' + r.hora.replace(':', 'h') : ''); td.appendChild(sp);
+      cell(tr, r.marco); const te = cell(tr, r.evento); te.style.color = r.evento === 'Alto Verão' ? '#e8590c' : '#138a3e'; te.style.fontWeight = '700';
+      cell(tr, r.dias === 0 ? 'hoje' : r.dias === 1 ? 'amanhã' : r.dias + ' dias', 'n'); tb.appendChild(tr);
     }
   });
   dash.draw('camp', (tb) => {
