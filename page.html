@@ -10,23 +10,25 @@
   --cinzel: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
   --night: #0c0710; --ink: #f4eff8;
   --c-av: #ff8a1f; --c-av2: #ffc061; --c-carna: #35c65f; --c-carna2: #ffd60a; --c-pink: #ff4d94; --c-blue: #4a5bff; --c-magenta: #ff2e88;
-  font-family: var(--round); font-weight: 500; font-size: 15px; color: var(--ink); background: var(--night); color-scheme: dark;
+  font-family: var(--round); font-weight: 500; font-size: 15px; color: #16131a; background: #ffffff; color-scheme: light;
+  --flyer-pink: #d9879b; --flyer-blue: #1f4fd8; --flyer-lime: #c6e23a; --ink-2: #16131a;
 }
-.rara .tab { --bg: #0c0710; --panel: #15101c; --line: #2d2338; --fg: #f4eff8; --muted: #a99db6; --acc: #4a5bff; --acc2: #ff2e88; background: var(--bg); color: var(--fg); }
+.rara .tab { --bg: #ffffff; --panel: #ffffff; --line: #e3e0e8; --fg: #16131a; --muted: #625c6b; --acc: #1f4fd8; --acc2: #d23f78; background: var(--bg); color: var(--fg); color-scheme: light; }
+.rara .t-av, .rara .t-carna { color-scheme: dark; }
 .rara .t-av { --bg: #140a05; --panel: #20120a; --line: #42271350; --line: #43281a; --fg: #fff3e6; --muted: #d4b08e; --acc: #ff8a1f; --acc2: #ffc061; }
 .rara .t-carna { --bg: #051226; --panel: #0a1d3a; --line: #1b3c68; --fg: #f2f8ff; --muted: #a6bfdf; --acc: #35c65f; --acc2: #ffd60a; }
 
-.r-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--night); border-bottom: 1px solid #2d2338; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
-.r-logo { font-family: var(--round); font-weight: 600; line-height: .86; font-size: 15px; letter-spacing: .02em; color: #fff; text-align: center; text-shadow: 0 0 12px rgba(74,91,255,.8); }
+.r-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: #ffffff; border-bottom: 1px solid #16131a; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+.r-logo { font-family: var(--round); font-weight: 600; line-height: .86; font-size: 15px; letter-spacing: .02em; color: #16131a; text-align: center; }
 .r-logo span { display: block; }
 .r-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-.r-tabs button { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a99db6; background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
-.r-tabs button:hover { color: #fff; border-color: #2d2338; }
-.r-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.r-tabs button.on[data-tab="geral"] { color: #fff; background: #4a5bff; }
+.r-tabs button { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #625c6b; background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.r-tabs button:hover { color: #16131a; border-color: #16131a; }
+.r-tabs button:focus-visible { outline: 2px solid #16131a; outline-offset: 2px; }
+.r-tabs button.on[data-tab="geral"] { color: #fff; background: #16131a; border-radius: 0; }
 .r-tabs button.on[data-tab="alto-verao"] { color: #1a0b02; background: #ff8a1f; }
 .r-tabs button.on[data-tab="carnarara"] { color: #04210f; background: #35c65f; }
-.r-upd { margin-left: auto; font: 12px var(--mono); color: #a99db6; letter-spacing: .06em; }
+.r-upd { margin-left: auto; font: 12px var(--mono); color: #625c6b; letter-spacing: .06em; }
 
 .r-in { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); max-width: 1280px; margin: 0 auto; }
 .r-body { padding-block: 20px 48px; display: grid; gap: 28px; }
@@ -34,7 +36,24 @@
 /* heroes */
 .hero { position: relative; overflow: hidden; }
 .hero .r-in { position: relative; padding-block: 36px 30px; display: grid; gap: 10px; }
-.h-geral { background: radial-gradient(60% 120% at 15% 0%, rgba(74,91,255,.55), transparent 60%), radial-gradient(50% 100% at 90% 100%, rgba(255,46,136,.35), transparent 60%), radial-gradient(30% 60% at 70% 20%, rgba(255,60,40,.25), transparent 70%), #0c0710; }
+.h-geral { background: #ffffff; }
+.h-geral .r-in { padding-block: 28px 8px; }
+.flyers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid #16131a; margin-top: 14px; }
+.flyers figure { margin: 0; position: relative; aspect-ratio: 1; overflow: hidden; border-right: 1px solid #16131a; }
+.flyers figure:last-child { border-right: 0; }
+.flyers img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flyers figcaption { position: absolute; left: 0; bottom: 0; background: #16131a; color: #fff; font: 11px/1.35 var(--mono); letter-spacing: .08em; padding: 4px 8px; }
+@media (max-width: 640px) { .flyers { grid-template-columns: repeat(3, 1fr); } .flyers figure:nth-child(n+4) { display: none; } .flyers figure:nth-child(3) { border-right: 0; } }
+.t-geral .eyebrow { display: inline-block; background: #16131a; color: #fff; padding: 5px 10px; opacity: 1; justify-self: start; }
+.t-geral .h-title { font-family: var(--mono); font-weight: 400; letter-spacing: .02em; }
+.t-geral .kpi, .t-geral .card { border-color: #16131a; border-radius: 0; }
+.t-geral .k-lbl { color: #16131a; } .t-geral .k-lbl i { color: var(--acc2); }
+.t-geral .kpi:nth-child(4n+1) { box-shadow: inset 0 4px 0 var(--flyer-blue); } .t-geral .kpi:nth-child(4n+2) { box-shadow: inset 0 4px 0 var(--flyer-pink); }
+.t-geral .kpi:nth-child(4n+3) { box-shadow: inset 0 4px 0 var(--flyer-lime); } .t-geral .kpi:nth-child(4n+4) { box-shadow: inset 0 4px 0 #ff7a1a; }
+.t-geral .seg { border-color: #16131a; border-radius: 0; } .t-geral .seg button { border-radius: 0; } .t-geral .seg button.on { background: #16131a; color: #fff; }
+.t-geral .bar { background: #ece9f0; }
+.t-geral .count-loose.av b { color: #f06a00; } .t-geral .count-loose.carna b { color: #1f9e47; }
+.t-geral .count-loose span { color: #16131a; }
 .h-av { background: linear-gradient(180deg, #ffad4a 0%, #f07a17 38%, #b84a0b 72%, #3a1604 100%); color: #fff; }
 .h-carna { background: #1679d6; color: #fff; min-height: clamp(380px, 52vw, 520px); display: grid; }
 .h-carna .carna-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; }
@@ -138,9 +157,16 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
   <section class="tab t-geral" id="geral">
     <div class="hero h-geral">
       <div class="r-in">
-        <div class="eyebrow">// Temporada 26–27 / Painel de vendas</div>
+        <div class="eyebrow">/ Temporada 26–27 / Painel de vendas /</div>
         <h1 class="h-title">Alto Verão e CarnaRARA</h1>
         <p class="h-lede">A temporada soma <b data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=Total">—</b> em ingressos pagos, com <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=Total">—</b> ingressos vendidos. Nas últimas 24h entraram <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=Total">—</b> ingressos.</p>
+        <div class="flyers" aria-label="Flyers de edições da RARA">
+          <figure><img src="assets/flyer_cristal.jpg" alt="Flyer RARA com cristal colorido, Derrick Carter, 2015"><figcaption>1# RARA // Derrick Carter</figcaption></figure>
+          <figure><img src="assets/flyer_aranha.jpg" alt="Flyer RARA com aranha-pavão, Phil Weeks"><figcaption>3# RARA // Phil Weeks</figcaption></figure>
+          <figure><img src="assets/flyer_besouro.jpg" alt="Flyer RARA + Gop Tun com besouro, Steve Bug"><figcaption>6# RARA + Gop Tun // Steve Bug</figcaption></figure>
+          <figure><img src="assets/flyer_ave.jpg" alt="Flyer RARA com ave branca em fundo azul, Mark Farina"><figcaption>8# RARA // Mark Farina</figcaption></figure>
+          <figure><img src="assets/flyer_gata.jpg" alt="Flyer RARA com gata siamesa em fundo rosa, Miss Kittin"><figcaption>9# RARA // Miss Kittin</figcaption></figure>
+        </div>
       </div>
     </div>
     <div class="r-in r-body">
@@ -175,13 +201,13 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
 
       <div class="grid2">
         <div class="card" id="g-receita-dia"><div class="card-h"><h3>Receita por dia</h3><div class="seg" data-chart="g-rec"><button type="button" data-mode="dia" class="on">Dia</button><button type="button" data-mode="mes">Mês</button></div></div>
-          <div class="legend"><span><span class="dot" style="background:var(--c-av)"></span>Alto Verão</span><span><span class="dot" style="background:var(--c-carna)"></span>CarnaRARA</span></div>
+          <div class="legend"><span><span class="dot" style="background:var(--c-av)"></span>Alto Verão</span><span><span class="dot" style="background:#1fa34a"></span>CarnaRARA</span></div>
           <div class="chart" data-draw="bars" data-chart="g-rec" data-source="vendas" data-metric="receita" data-split="evento"></div></div>
         <div class="card" id="g-ingressos-dia"><div class="card-h"><h3>Ingressos vendidos por dia</h3><div class="seg" data-chart="g-ing"><button type="button" data-mode="dia" class="on">Dia</button><button type="button" data-mode="mes">Mês</button></div></div>
-          <div class="legend"><span><span class="dot" style="background:var(--c-av)"></span>Alto Verão</span><span><span class="dot" style="background:var(--c-carna)"></span>CarnaRARA</span></div>
+          <div class="legend"><span><span class="dot" style="background:var(--c-av)"></span>Alto Verão</span><span><span class="dot" style="background:#1fa34a"></span>CarnaRARA</span></div>
           <div class="chart" data-draw="bars" data-chart="g-ing" data-source="vendas" data-metric="ingressos" data-split="evento"></div></div>
         <div class="card" id="g-freepass-dia"><div class="card-h"><h3>Freepass emitidos por dia</h3><div class="seg" data-chart="g-fp"><button type="button" data-mode="dia" class="on">Dia</button><button type="button" data-mode="mes">Mês</button></div></div>
-          <div class="legend"><span><span class="dot" style="background:var(--c-pink)"></span>Feminino</span><span><span class="dot" style="background:var(--c-carna2)"></span>Unissex</span></div>
+          <div class="legend"><span><span class="dot" style="background:#e2588f"></span>Feminino</span><span><span class="dot" style="background:#f2b705"></span>Unissex</span></div>
           <div class="chart" data-draw="fpbars" data-chart="g-fp" data-source="freepass"></div></div>
         <div class="card" id="g-comparativo"><div class="card-h"><h3>Alto Verão 2026 x 2025</h3></div>
           <div class="seg" data-cmp="g"><button type="button" data-metric="ingressos" class="on">Ingressos</button><button type="button" data-metric="receita">Receita</button></div>
@@ -350,10 +376,10 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
   const hojeBR = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
   const EVENTOS = { 'Alto Verão': '2026-12-27', 'CarnaRARA': '2027-02-09' };
   const COLORS = {
-    evento: { 'Alto Verão': '#ff8a1f', 'CarnaRARA': '#35c65f' },
+    evento: { 'Alto Verão': '#ff7a1a', 'CarnaRARA': '#1fa34a' },
     'tipo:Alto Verão': { 'Early Access': '#ffc061', 'All Night Long': '#ff8a1f' },
     'tipo:CarnaRARA': { 'Early Access': '#ffd60a', 'All Night Long': '#35c65f', 'Backstage': '#ff4d94' },
-    fp: { 'Feminino': '#ff4d94', 'Unissex': '#ffd60a' }
+    fp: { 'Feminino': '#e2588f', 'Unissex': '#f2b705' }
   };
   const ORDER = { evento: ['Alto Verão', 'CarnaRARA'], 'tipo:Alto Verão': ['Early Access', 'All Night Long'], 'tipo:CarnaRARA': ['Early Access', 'All Night Long', 'Backstage'], fp: ['Feminino', 'Unissex'] };
   const MODE = {}; const CMP = { g: { metric: 'ingressos', months: [] }, av: { metric: 'ingressos', months: [] } };
