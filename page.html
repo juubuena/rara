@@ -311,7 +311,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       <div class="card" id="av-codigos"><div class="card-h"><h3>Vendas por código e afiliado</h3><span class="note">Código digitado na Ticketmaster ou link de afiliado</span></div>
         <div class="tbl-wrap"><table class="t" data-source="codigos" data-row-key="chave"><thead><tr><th data-field="codigo">Código</th><th data-field="origem">Origem</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Receita</th><th class="n" data-field="desconto">Desconto dado</th></tr></thead><tbody data-draw="codigos" data-evento="Alto Verão"></tbody></table></div></div>
 
-      <div class="sec-h"><h2><span class="slashes">//</span>Anúncios no Meta</h2><p>Relatório iNCEPT até 23/11, ainda sem conexão direta</p></div>
+      <div class="sec-h"><h2><span class="slashes">//</span>Anúncios no Meta</h2><p>Relatório iNCEPT até 01/12, ainda sem conexão direta</p></div>
       <div class="kpis">
         <div class="kpi" id="av-ads-inv"><span class="k-lbl">Investimento</span><b class="k-val sm" data-draw="kpi" data-fmt="brl2" data-source="ads" data-field="investido" data-where="evento=Alto Verão">—</b><span class="k-sub">Com imposto: <b data-draw="kpi" data-fmt="brl2" data-source="ads" data-field="investido_bruto" data-where="evento=Alto Verão">—</b></span></div>
         <div class="kpi" id="av-ads-leads"><span class="k-lbl">Leads de cadastro</span><b class="k-val sm" data-draw="kpi" data-fmt="int" data-source="ads" data-field="leads" data-where="evento=Alto Verão">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="ads" data-field="cliques" data-where="evento=Alto Verão">—</b> cliques no link</span></div>
@@ -319,6 +319,9 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
         <div class="kpi" id="av-ads-roas"><span class="k-lbl">ROAS das campanhas de venda</span><b class="k-val sm" data-draw="kpi" data-fmt="dec" data-source="ads" data-field="roas" data-where="evento=Alto Verão">—</b><span class="k-sub">Valor de compras ÷ investimento em venda</span></div>
       </div>
       <div class="card" id="av-ads-tabela"><div class="tbl-wrap"><table class="t" data-source="meta_ads" data-row-key="evento,n"><thead><tr><th data-field="n">#</th><th data-field="campanha">Campanha</th><th data-field="periodo">Período</th><th class="n" data-field="investido">Investido</th><th class="n" data-field="cliques">Cliques</th><th data-field="resultado">Resultado</th><th class="n" data-field="resultados">Qtd.</th><th class="n" data-field="valor_compras">Valor compras</th></tr></thead><tbody data-draw="ads" data-evento="Alto Verão"></tbody></table></div></div>
+      <div class="card" id="av-criativos"><div class="card-h"><h3>Criativos que mais venderam</h3><span class="note">Com 2 compras ou mais atribuídas pelo Meta</span></div>
+        <div class="tbl-wrap"><table class="t" data-source="meta_criativos" data-row-key="evento,n"><thead><tr><th data-field="n">#</th><th data-field="criativo">Criativo</th><th data-field="formato">Formato</th><th data-field="campanha">Campanha</th><th class="n" data-field="investido">Investido</th><th class="n" data-field="compras">Compras</th><th class="n" data-field="valor_compras">Valor compras</th><th class="n" data-field="roas">ROAS</th><th class="n" data-field="custo_compra">Custo por compra</th></tr></thead><tbody data-draw="criativos" data-evento="Alto Verão"></tbody></table></div>
+        <span class="note">O carrossel RARA Friday levava à página do CarnaRARA 2027 na Shotgun: 2 das 3 compras da campanha 9 vieram dele.</span></div>
     </div>
   </section>
 
@@ -373,7 +376,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       <div class="card" id="c-codigos"><div class="card-h"><h3>Vendas por comissário</h3><span class="note">Links de comissário da Shotgun, identificados pelo número</span></div>
         <div class="tbl-wrap"><table class="t" data-source="codigos" data-row-key="chave"><thead><tr><th data-field="codigo">Comissário</th><th data-field="origem">Origem</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Receita</th><th class="n" data-field="desconto">Desconto dado</th></tr></thead><tbody data-draw="codigos" data-evento="CarnaRARA"></tbody></table></div></div>
 
-      <div class="sec-h"><h2><span class="slashes">//</span>Anúncios no Meta</h2><p>Relatório iNCEPT até 23/11, ainda sem conexão direta</p></div>
+      <div class="sec-h"><h2><span class="slashes">//</span>Anúncios no Meta</h2><p>Relatório iNCEPT até 01/12, ainda sem conexão direta</p></div>
       <div class="kpis">
         <div class="kpi" id="c-ads-inv"><span class="k-lbl">Investimento</span><b class="k-val sm" data-draw="kpi" data-fmt="brl2" data-source="ads" data-field="investido" data-where="evento=CarnaRARA">—</b><span class="k-sub">Com imposto: <b data-draw="kpi" data-fmt="brl2" data-source="ads" data-field="investido_bruto" data-where="evento=CarnaRARA">—</b></span></div>
         <div class="kpi" id="c-ads-leads"><span class="k-lbl">Leads de cadastro</span><b class="k-val sm" data-draw="kpi" data-fmt="int" data-source="ads" data-field="leads" data-where="evento=CarnaRARA">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="ads" data-field="cliques" data-where="evento=CarnaRARA">—</b> cliques no link</span></div>
@@ -381,6 +384,9 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
         <div class="kpi" id="c-ads-roas"><span class="k-lbl">ROAS das campanhas de venda</span><b class="k-val sm" data-draw="kpi" data-fmt="dec" data-source="ads" data-field="roas" data-where="evento=CarnaRARA">—</b><span class="k-sub">Valor de compras ÷ investimento em venda</span></div>
       </div>
       <div class="card" id="c-ads-tabela"><div class="tbl-wrap"><table class="t" data-source="meta_ads" data-row-key="evento,n"><thead><tr><th data-field="n">#</th><th data-field="campanha">Campanha</th><th data-field="periodo">Período</th><th class="n" data-field="investido">Investido</th><th class="n" data-field="cliques">Cliques</th><th data-field="resultado">Resultado</th><th class="n" data-field="resultados">Qtd.</th><th class="n" data-field="valor_compras">Valor compras</th></tr></thead><tbody data-draw="ads" data-evento="CarnaRARA"></tbody></table></div></div>
+      <div class="card" id="c-criativos"><div class="card-h"><h3>Criativos que mais venderam</h3><span class="note">Com 2 compras ou mais atribuídas pelo Meta</span></div>
+        <div class="tbl-wrap"><table class="t" data-source="meta_criativos" data-row-key="evento,n"><thead><tr><th data-field="n">#</th><th data-field="criativo">Criativo</th><th data-field="formato">Formato</th><th data-field="campanha">Campanha</th><th class="n" data-field="investido">Investido</th><th class="n" data-field="compras">Compras</th><th class="n" data-field="valor_compras">Valor compras</th><th class="n" data-field="roas">ROAS</th><th class="n" data-field="custo_compra">Custo por compra</th></tr></thead><tbody data-draw="criativos" data-evento="CarnaRARA"></tbody></table></div>
+        <span class="note">O mesmo vídeo rodou nas campanhas 3 e 4 ao mesmo tempo, com eventos de otimização diferentes. A campanha 9 (Freepass) segue no ar até 05/12.</span></div>
     </div>
   </section>
 
@@ -733,6 +739,15 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       const td = cell(tr, '', 'when'); const sp = document.createElement('span'); sp.textContent = fDateLong(r.data) + (r.hora ? ' · ' + r.hora.replace(':', 'h') : ''); td.appendChild(sp);
       cell(tr, r.marco); const te = cell(tr, r.evento); te.style.color = r.evento === 'Alto Verão' ? '#e8590c' : '#138a3e'; te.style.fontWeight = '700';
       cell(tr, r.dias === 0 ? 'hoje' : r.dias === 1 ? 'amanhã' : r.dias + ' dias', 'n'); tb.appendChild(tr);
+    }
+  });
+  dash.draw('criativos', (tb) => {
+    const d = dash.data('meta_criativos'); tb.replaceChildren();
+    if (d.status !== 'ok') { const tr = document.createElement('tr'); cell(tr, d.status === 'error' ? 'Não foi possível carregar.' : '—').colSpan = 9; tb.appendChild(tr); return; }
+    for (const r of d.data.filter((x) => x.evento === tb.dataset.evento)) {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.evento) + ',' + encodeURIComponent(String(r.n));
+      cell(tr, String(r.n)); cell(tr, r.criativo); cell(tr, r.formato); cell(tr, r.campanha); cell(tr, fBrl2(r.investido), 'n');
+      cell(tr, fInt(r.compras), 'n'); cell(tr, fBrl2(r.valor_compras), 'n'); cell(tr, fDec(r.roas), 'n'); cell(tr, fBrl2(r.custo_compra), 'n'); tb.appendChild(tr);
     }
   });
   dash.draw('camp', (tb) => {
