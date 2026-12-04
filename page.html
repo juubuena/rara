@@ -380,7 +380,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
         <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Weekend 2" data-evento="CarnaRARA"></tbody></table></div>
         <span class="note">Campanha em andamento: sábado, domingo e segunda entram na próxima atualização.</span></div>
 
-      <div class="card" id="c-codigos"><div class="card-h"><h3>Vendas por comissário</h3><span class="note">Links de comissário da Shotgun, identificados pelo número</span></div>
+      <div class="card" id="c-codigos"><div class="card-h"><h3>Vendas por comissário</h3><span class="note">Links de comissário da Shotgun, com o nome do promoter</span></div>
         <div class="tbl-wrap"><table class="t" data-source="codigos" data-row-key="chave"><thead><tr><th data-field="codigo">Comissário</th><th data-field="origem">Origem</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Receita</th><th class="n" data-field="desconto">Desconto dado</th></tr></thead><tbody data-draw="codigos" data-evento="CarnaRARA"></tbody></table></div></div>
 
       <div class="sec-h"><h2><span class="slashes">//</span>Anúncios no Meta</h2><p>Relatório iNCEPT até 01/12, ainda sem conexão direta</p></div>
@@ -486,13 +486,16 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
   });
 
   dash.calc('codigos', {
-    inputs: ['vendas'],
+    inputs: ['vendas', 'promoters'],
     title: 'Vendas por código, comissário e afiliado',
     description: 'Ingressos, receita e desconto dado por código de acesso ou afiliado (Ticketmaster) e comissário (Shotgun), por festa e somados.',
-    fn: (vendas) => {
+    fn: (vendas, promoters) => {
+      const nomes = new Map((promoters || []).map((p) => [String(p.numero), p.nome]));
+      const rotulo = (c) => { const mm = /^COMISSÁRIO (\d+)$/.exec(c || ''); return mm && nomes.has(mm[1]) ? nomes.get(mm[1]) + ' (nº ' + mm[1] + ')' : c; };
       const m = new Map();
-      for (const v of vendas) {
-        if (!v.codigo) continue;
+      for (const v0 of vendas) {
+        if (!v0.codigo) continue;
+        const v = { ...v0, codigo: rotulo(v0.codigo) };
         for (const e of [v.evento, 'Ambos']) {
           const k = e + '|' + v.codigo;
           if (!m.has(k)) m.set(k, { chave: k, evento: e, codigo: v.codigo, origem: v.origem_codigo, festas: new Set(), ingressos: 0, receita: 0, desconto: 0 });
