@@ -215,6 +215,7 @@ table.agenda td.n, table.agenda th.n { text-align: right; font-family: var(--mon
 .k-lbl { font: 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .k-lbl i { font-style: normal; color: var(--acc); }
 .k-val { font: 400 clamp(22px, 2.2vw, 31px)/1.15 var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); white-space: nowrap; }
+.k-val.st-ok { color: #1fa34a; } .t-av .k-val.st-ok { color: #6fdc8c; } .k-val.st-warn { color: #d98a00; } .t-av .k-val.st-warn { color: #ffc061; } .k-val.st-bad { color: #d93636; } .t-av .k-val.st-bad { color: #ff7b7b; }
 .k-val.sm { font-size: clamp(19px, 2vw, 25px); white-space: normal; }
 .k-sub { font-size: 14px; color: var(--muted); line-height: 1.55; }
 .k-sub b { color: var(--fg); font-family: var(--mono); font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -341,7 +342,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
           <div class="seg" data-cmpm="g"><button type="button" data-m="all" class="on">Toda a venda</button><button type="button" data-m="09">Set</button><button type="button" data-m="10">Out</button><button type="button" data-m="11">Nov</button><button type="button" data-m="12">Dez</button><button type="button" data-m="reset">Limpar filtros</button></div>
           <div class="legend"><span><span class="dot" style="background:var(--c-av)"></span>2026 · Ticketmaster</span><span><span class="dot" style="background:#9b8aa8"></span>2025 · Shotgun</span></div>
           <div class="chart" data-draw="cmp" data-cmp="g" data-source="vendas av2025"></div>
-          <span class="note">Eixo: dias até a festa. A 30 dias, 2026 tem <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2026">—</b> ingressos e 2025 tinha <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2025">—</b>.</span></div>
+          <span class="note">Eixo: dias até a festa. A <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="dias_para_evento" data-where="ano=2026">—</b> dias, 2026 tem <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2026">—</b> ingressos e 2025 tinha <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2025">—</b>.</span></div>
       </div>
 
       <div class="card" id="g-codigos"><div class="card-h"><h3>Vendas por código, comissário e afiliado</h3><span class="note">Soma das duas festas</span></div>
@@ -375,7 +376,10 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
           <span class="k-sub"><span class="dot" style="background:var(--c-av2)"></span>Early Access <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="early_access" data-where="evento=Alto Verão">—</b> · <span class="dot" style="background:var(--c-av)"></span>All Night Long <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="all_night_long" data-where="evento=Alto Verão">—</b></span></div>
         <div class="kpi" id="av-k-virada"><span class="k-lbl"><i>03#</i> Próxima virada de lote</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=Alto%20Ver%C3%A3o%7CVirada%20de%20lote">—</b><span class="k-sub">às 23h59, em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=Alto%20Ver%C3%A3o%7CVirada%20de%20lote">—</b> dias · previsto no cronograma</span></div>
         <div class="kpi" id="av-k-24h"><span class="k-lbl"><i>04#</i> Vendas nas últimas 24h</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ult24_receita" data-where="evento=Alto Verão">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=Alto Verão">—</b> ingressos nas 24h antes da última atualização</span></div>
-        <div class="kpi" id="av-k-soldout"><span class="k-lbl"><i>05#</i> Até o sold out</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="faltam" data-where="evento=Alto Verão">—</b><span class="k-sub">ingressos de 2.500</span></div>
+        <div class="kpi" id="av-k-semana"><span class="k-lbl"><i>05#</i> Vendas na última semana</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="ritmo" data-field="semana_receita" data-where="evento=Alto Verão">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="semana_ingressos" data-where="evento=Alto Verão">—</b> ingressos de <b data-draw="kpi" data-fmt="data" data-source="ritmo" data-field="semana_inicio" data-where="evento=Alto Verão">—</b> a <b data-draw="kpi" data-fmt="data" data-source="ritmo" data-field="semana_fim" data-where="evento=Alto Verão">—</b></span></div>
+        <div class="kpi" id="av-k-meta-dia"><span class="k-lbl"><i>06#</i> Meta do dia</span><b class="k-val" data-draw="meta" data-campo="pct_dia" data-source="ritmo" data-field="pct_dia" data-where="evento=Alto Verão">—</b><span class="k-sub">Ontem, <b data-draw="kpi" data-fmt="data" data-source="ritmo" data-field="ontem" data-where="evento=Alto Verão">—</b>: <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="dia_ingressos" data-where="evento=Alto Verão">—</b> ingressos de uma meta de <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="meta_dia_ingressos" data-where="evento=Alto Verão">—</b> (Alto Verão 2025 no mesmo dia antes da festa)</span></div>
+        <div class="kpi" id="av-k-meta-semana"><span class="k-lbl"><i>07#</i> Meta da semana</span><b class="k-val" data-draw="meta" data-campo="pct_semana" data-source="ritmo" data-field="pct_semana" data-where="evento=Alto Verão">—</b><span class="k-sub">Últimos 7 dias: <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="semana_ingressos" data-where="evento=Alto Verão">—</b> ingressos de uma meta de <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="meta_semana_ingressos" data-where="evento=Alto Verão">—</b> (Alto Verão 2025: <b data-draw="kpi" data-fmt="brl" data-source="ritmo" data-field="meta_semana_receita" data-where="evento=Alto Verão">—</b>)</span></div>
+        <div class="kpi" id="av-k-soldout"><span class="k-lbl"><i>08#</i> Até o sold out</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="faltam" data-where="evento=Alto Verão">—</b><span class="k-sub">ingressos de 2.500</span></div>
       </div>
 
       <div class="grid2">
@@ -391,7 +395,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
         <div class="seg" data-cmpm="av"><button type="button" data-m="all" class="on">Toda a venda</button><button type="button" data-m="09">Set</button><button type="button" data-m="10">Out</button><button type="button" data-m="11">Nov</button><button type="button" data-m="12">Dez</button><button type="button" data-m="reset">Limpar filtros</button></div>
         <div class="legend"><span><span class="dot" style="background:var(--c-av)"></span>2026 · Ticketmaster</span><span><span class="dot" style="background:#c9a88a"></span>2025 · Shotgun</span></div>
         <div class="chart" data-draw="cmp" data-cmp="av" data-source="vendas av2025" style="min-height:280px"></div>
-        <span class="note">Linhas acumuladas, alinhadas por dias até a festa (27/12 nos dois anos). A 30 dias da festa: 2026 com <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2026">—</b> ingressos e <b data-draw="kpi" data-fmt="brl" data-source="comparativo" data-field="receita" data-where="ano=2026">—</b>; 2025 com <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2025">—</b> ingressos e <b data-draw="kpi" data-fmt="brl" data-source="comparativo" data-field="receita" data-where="ano=2025">—</b>.</span></div>
+        <span class="note">Linhas acumuladas, alinhadas por dias até a festa (27/12 nos dois anos). A <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="dias_para_evento" data-where="ano=2026">—</b> dias da festa: 2026 com <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2026">—</b> ingressos e <b data-draw="kpi" data-fmt="brl" data-source="comparativo" data-field="receita" data-where="ano=2026">—</b>; 2025 com <b data-draw="kpi" data-fmt="int" data-source="comparativo" data-field="ingressos" data-where="ano=2025">—</b> ingressos e <b data-draw="kpi" data-fmt="brl" data-source="comparativo" data-field="receita" data-where="ano=2025">—</b>.</span></div>
 
       <div class="sec-h"><h2><span class="slashes">//</span>Campanhas</h2><p>Quanto deixamos na mesa é o preço cheio do lote menos o preço pago, somado</p></div>
       <div class="grid2">
@@ -444,14 +448,17 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       <div class="kpis">
         <div class="kpi" id="c-k-receita"><span class="k-lbl"><i>01#</i> Receita</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="receita" data-where="evento=CarnaRARA">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b> ingressos pagos</span></div>
         <div class="kpi" id="c-k-24h"><span class="k-lbl"><i>02#</i> Vendas nas últimas 24h</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="resumo" data-field="ult24_receita" data-where="evento=CarnaRARA">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ult24_ingressos" data-where="evento=CarnaRARA">—</b> ingressos nas 24h antes da última atualização</span></div>
-        <div class="kpi" id="c-k-ing"><span class="k-lbl"><i>03#</i> Ingressos pagos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b>
+        <div class="kpi" id="c-k-semana"><span class="k-lbl"><i>03#</i> Vendas na última semana</span><b class="k-val" data-draw="kpi" data-fmt="brl" data-source="ritmo" data-field="semana_receita" data-where="evento=CarnaRARA">—</b><span class="k-sub"><b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="semana_ingressos" data-where="evento=CarnaRARA">—</b> ingressos de <b data-draw="kpi" data-fmt="data" data-source="ritmo" data-field="semana_inicio" data-where="evento=CarnaRARA">—</b> a <b data-draw="kpi" data-fmt="data" data-source="ritmo" data-field="semana_fim" data-where="evento=CarnaRARA">—</b></span></div>
+        <div class="kpi" id="c-k-meta-dia"><span class="k-lbl"><i>04#</i> Meta do dia</span><b class="k-val" data-draw="meta" data-campo="pct_dia" data-source="ritmo" data-field="pct_dia" data-where="evento=CarnaRARA">—</b><span class="k-sub">Ontem, <b data-draw="kpi" data-fmt="data" data-source="ritmo" data-field="ontem" data-where="evento=CarnaRARA">—</b>: <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="dia_ingressos" data-where="evento=CarnaRARA">—</b> ingressos de uma meta de <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="meta_dia_ingressos" data-where="evento=CarnaRARA">—</b> (CarnaRARA 2026 no mesmo dia antes da festa)</span></div>
+        <div class="kpi" id="c-k-meta-semana"><span class="k-lbl"><i>05#</i> Meta da semana</span><b class="k-val" data-draw="meta" data-campo="pct_semana" data-source="ritmo" data-field="pct_semana" data-where="evento=CarnaRARA">—</b><span class="k-sub">Últimos 7 dias: <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="semana_ingressos" data-where="evento=CarnaRARA">—</b> ingressos de uma meta de <b data-draw="kpi" data-fmt="int" data-source="ritmo" data-field="meta_semana_ingressos" data-where="evento=CarnaRARA">—</b> (CarnaRARA 2026: <b data-draw="kpi" data-fmt="brl" data-source="ritmo" data-field="meta_semana_receita" data-where="evento=CarnaRARA">—</b>)</span></div>
+        <div class="kpi" id="c-k-ing"><span class="k-lbl"><i>06#</i> Ingressos pagos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ingressos" data-where="evento=CarnaRARA">—</b>
           <div class="bar" data-draw="capbar" data-evento="CarnaRARA"></div>
           <span class="k-sub"><span class="dot" style="background:var(--c-carna2)"></span>Early Access <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="early_access" data-where="evento=CarnaRARA">—</b> · <span class="dot" style="background:var(--c-carna)"></span>All Night Long <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="all_night_long" data-where="evento=CarnaRARA">—</b> · <span class="dot" style="background:var(--c-pink)"></span>Backstage <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="backstage" data-where="evento=CarnaRARA">—</b><br>Friends &amp; Family <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="ff_ingressos" data-where="evento=CarnaRARA">—</b> · Venda normal <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="normal_ingressos" data-where="evento=CarnaRARA">—</b></span></div>
-        <div class="kpi" id="c-k-fp"><span class="k-lbl"><i>04#</i> Freepass emitidos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass" data-where="evento=CarnaRARA">—</b><span class="k-sub"><span class="dot" style="background:var(--c-pink)"></span>Feminino <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_feminino" data-where="evento=CarnaRARA">—</b> · <span class="dot" style="background:var(--c-carna2)"></span>Unissex <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_unissex" data-where="evento=CarnaRARA">—</b></span></div>
-        <div class="kpi" id="c-k-virada"><span class="k-lbl"><i>05#</i> Próxima virada de lote</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CVirada%20de%20lote">—</b><span class="k-sub">às 23h59, em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CVirada%20de%20lote">—</b> dias · previsto no cronograma</span></div>
-        <div class="kpi" id="c-k-leva"><span class="k-lbl"><i>06#</i> Próxima leva de Freepass</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b><span class="k-sub">às <b data-draw="kpi" data-fmt="txt" data-source="proximos" data-field="hora" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b>, faltam <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b> dias</span></div>
-        <div class="kpi" id="c-k-lineup"><span class="k-lbl"><i>07#</i> Anúncio de lineup</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CAn%C3%BAncio%20de%20lineup">—</b><span class="k-sub">em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CAn%C3%BAncio%20de%20lineup">—</b> dias</span></div>
-        <div class="kpi" id="c-k-soldout"><span class="k-lbl"><i>08#</i> Até o sold out</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="faltam" data-where="evento=CarnaRARA">—</b><span class="k-sub">ingressos pagos de 10.000. O Freepass diminui conforme a venda cresce.</span></div>
+        <div class="kpi" id="c-k-fp"><span class="k-lbl"><i>07#</i> Freepass emitidos</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass" data-where="evento=CarnaRARA">—</b><span class="k-sub"><span class="dot" style="background:var(--c-pink)"></span>Feminino <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_feminino" data-where="evento=CarnaRARA">—</b> · <span class="dot" style="background:var(--c-carna2)"></span>Unissex <b data-draw="kpi" data-fmt="int" data-source="resumo" data-field="freepass_unissex" data-where="evento=CarnaRARA">—</b></span></div>
+        <div class="kpi" id="c-k-virada"><span class="k-lbl"><i>08#</i> Próxima virada de lote</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CVirada%20de%20lote">—</b><span class="k-sub">às 23h59, em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CVirada%20de%20lote">—</b> dias · previsto no cronograma</span></div>
+        <div class="kpi" id="c-k-leva"><span class="k-lbl"><i>09#</i> Próxima leva de Freepass</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b><span class="k-sub">às <b data-draw="kpi" data-fmt="txt" data-source="proximos" data-field="hora" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b>, faltam <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CLeva%20de%20Freepass">—</b> dias</span></div>
+        <div class="kpi" id="c-k-lineup"><span class="k-lbl"><i>10#</i> Anúncio de lineup</span><b class="k-val sm" data-draw="kpi" data-fmt="data" data-source="proximos" data-field="data" data-where="chave=CarnaRARA%7CAn%C3%BAncio%20de%20lineup">—</b><span class="k-sub">em <b data-draw="kpi" data-fmt="int" data-source="proximos" data-field="dias" data-where="chave=CarnaRARA%7CAn%C3%BAncio%20de%20lineup">—</b> dias</span></div>
+        <div class="kpi" id="c-k-soldout"><span class="k-lbl"><i>11#</i> Até o sold out</span><b class="k-val" data-draw="kpi" data-fmt="int" data-source="resumo" data-field="faltam" data-where="evento=CarnaRARA">—</b><span class="k-sub">ingressos pagos de 10.000. O Freepass diminui conforme a venda cresce.</span></div>
       </div>
 
       <div class="grid2">
@@ -623,6 +630,32 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
     }
   });
 
+  dash.calc('ritmo', {
+    inputs: ['vendas', 'av2025', 'carna2026', 'atualizacao'],
+    title: 'Vendas de ontem e da última semana contra a edição anterior',
+    description: 'Ontem e os 7 dias completos até ontem, contra o que a edição anterior vendeu no mesmo número de dias antes da festa (Alto Verão 2025 e CarnaRARA 2026). Meta = ingressos da edição anterior nesse período.',
+    fn: (vendas, av2025, carna2026, atualizacao) => {
+      const ger = atualizacao && atualizacao[0] ? atualizacao[0].gerado_em.slice(0, 10) : null;
+      if (!ger) return [];
+      const DAY = 864e5, iso = (t) => new Date(t).toISOString().slice(0, 10);
+      const ontem = iso(Date.parse(ger) - DAY), ini = iso(Date.parse(ger) - 7 * DAY);
+      const CFG = [['Alto Verão', '2026-12-27', av2025], ['CarnaRARA', '2027-02-09', carna2026]];
+      return CFG.map(([ev, festa, base]) => {
+        const dOntem = Math.round((Date.parse(festa) - Date.parse(ontem)) / DAY);
+        const mine = vendas.filter((v) => v.evento === ev);
+        const soma = (rows, f) => rows.reduce((a, r) => a + Number(r[f]), 0);
+        const dia = mine.filter((v) => v.data === ontem), sem = mine.filter((v) => v.data >= ini && v.data <= ontem);
+        const bDia = base.filter((b) => Number(b.dias_para_evento) === dOntem), bSem = base.filter((b) => Number(b.dias_para_evento) >= dOntem && Number(b.dias_para_evento) <= dOntem + 6);
+        const o = { evento: ev, ontem, semana_inicio: ini, semana_fim: ontem, dias_para_evento: dOntem,
+          dia_ingressos: soma(dia, 'ingressos'), dia_receita: soma(dia, 'receita'), meta_dia_ingressos: soma(bDia, 'ingressos'), meta_dia_receita: soma(bDia, 'receita'),
+          semana_ingressos: soma(sem, 'ingressos'), semana_receita: soma(sem, 'receita'), meta_semana_ingressos: soma(bSem, 'ingressos'), meta_semana_receita: soma(bSem, 'receita') };
+        o.pct_dia = o.meta_dia_ingressos ? Math.round(o.dia_ingressos / o.meta_dia_ingressos * 1000) / 1000 : null;
+        o.pct_semana = o.meta_semana_ingressos ? Math.round(o.semana_ingressos / o.meta_semana_ingressos * 1000) / 1000 : null;
+        return o;
+      });
+    }
+  });
+
   dash.calc('ads', {
     inputs: ['meta_ads'],
     title: 'Resumo dos anúncios no Meta',
@@ -690,6 +723,15 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
     const row = findRow(d.data || [], el.dataset.where);
     const v = row ? row[el.dataset.field] : null;
     el.textContent = v == null || v === '' ? '—' : (FMT[el.dataset.fmt] || FMT.txt)(v);
+  });
+  dash.draw('meta', (el) => {
+    const d = dash.data('ritmo');
+    el.classList.remove('st-ok', 'st-warn', 'st-bad');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const row = findRow(d.data || [], el.dataset.where); const v = row ? row[el.dataset.campo] : null;
+    if (v == null) { el.textContent = 'sem base'; return; }
+    el.textContent = fPct(v) + ' da meta';
+    el.classList.add(v >= 1 ? 'st-ok' : v >= 0.8 ? 'st-warn' : 'st-bad');
   });
   dash.draw('atualizado', (el) => {
     const d = dash.data('atualizacao');
