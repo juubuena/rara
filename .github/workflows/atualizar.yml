@@ -30,6 +30,12 @@ jobs:
         run: |
           mkdir -p /tmp/out
           python3 scripts/cofre.py abrir data/manual.enc.json /tmp/manual.json
+          if [ -f data/promoters.sealed.json ]; then
+            python3 scripts/cofre.py abrir data/promoters_key.enc.json /tmp/pk.pem
+            python3 scripts/selar.py abrir data/promoters.sealed.json /tmp/pk.pem /tmp/promoters.json
+            python3 -c "import json; m=json.load(open('/tmp/manual.json')); m['promoters']=json.load(open('/tmp/promoters.json')); json.dump(m, open('/tmp/manual.json','w'), ensure_ascii=False)"
+            rm -f /tmp/pk.pem
+          fi
           python3 -I scripts/build.py /tmp/raw /tmp/out "$(TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M)"
           python3 -I scripts/bundle.py /tmp/out /tmp/manual.json
           python3 scripts/cofre.py fechar /tmp/out/bundle.json data/bundle.enc.json
