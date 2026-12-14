@@ -375,6 +375,11 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
           <div class="legend"><span><span class="dot" style="background:var(--c-carna2)"></span>Early Access</span><span><span class="dot" style="background:var(--c-carna)"></span>All Night Long</span><span><span class="dot" style="background:var(--c-pink)"></span>Backstage</span></div>
           <div class="chart" data-draw="bars" data-chart="c-ing" data-source="vendas" data-evento="CarnaRARA" data-metric="ingressos" data-split="tipo"></div></div>
       </div>
+      <div class="card" id="c-comparativo"><div class="card-h"><h3>CarnaRARA 2027 x 2026 na Shotgun, dia a dia</h3><div class="seg" data-cmp="c"><button type="button" data-metric="ingressos" class="on">Ingressos</button><button type="button" data-metric="receita">Receita</button></div></div>
+        <div class="seg" data-cmpm="c"><button type="button" data-m="all" class="on">Toda a venda</button><button type="button" data-m="11">Nov</button><button type="button" data-m="12">Dez</button><button type="button" data-m="01">Jan</button><button type="button" data-m="02">Fev</button><button type="button" data-m="reset">Limpar filtros</button></div>
+        <div class="legend"><span><span class="dot" style="background:var(--c-carna)"></span>2027 · Shotgun</span><span><span class="dot" style="background:#9a9486"></span>2026 · só a parte da Shotgun</span></div>
+        <div class="chart" data-draw="cmp" data-cmp="c" data-source="vendas carna2026" style="min-height:280px"></div>
+        <span class="note">Linhas acumuladas, alinhadas por dias até a festa (09/02/2027 e 17/02/2026). O CarnaRARA 2026 também vendeu em outra plataforma, que não entra aqui. A <b data-draw="kpi" data-fmt="int" data-source="comparativo_carna" data-field="dias_para_evento" data-where="ano=2027">—</b> dias da festa: 2027 com <b data-draw="kpi" data-fmt="int" data-source="comparativo_carna" data-field="ingressos" data-where="ano=2027">—</b> ingressos e <b data-draw="kpi" data-fmt="brl" data-source="comparativo_carna" data-field="receita" data-where="ano=2027">—</b>; 2026 com <b data-draw="kpi" data-fmt="int" data-source="comparativo_carna" data-field="ingressos" data-where="ano=2026">—</b> ingressos e <b data-draw="kpi" data-fmt="brl" data-source="comparativo_carna" data-field="receita" data-where="ano=2026">—</b> na Shotgun.</span></div>
 
       <div class="sec-h"><h2><span class="slashes">//</span>Campanhas</h2><p>Quanto deixamos na mesa é o preço cheio do lote menos o preço pago, somado</p></div>
       <div class="card camp" id="c-special"><div class="card-h"><h3>RARA Special Weekend</h3><span class="pill">12–13/12 · qualquer ingresso: sáb R$ 50 off, dom R$ 40 off</span></div>
@@ -434,7 +439,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
     fp: { 'Feminino': '#e2588f', 'Unissex': '#f2b705' }
   };
   const ORDER = { evento: ['Alto Verão', 'CarnaRARA'], 'tipo:Alto Verão': ['Early Access', 'All Night Long'], 'tipo:CarnaRARA': ['Early Access', 'All Night Long', 'Backstage'], fp: ['Feminino', 'Unissex'] };
-  const MODE = {}; const CMP = { g: { metric: 'ingressos', months: [] }, av: { metric: 'ingressos', months: [] } };
+  const MODE = {}; const CMP = { g: { metric: 'ingressos', months: [] }, av: { metric: 'ingressos', months: [] }, c: { metric: 'ingressos', months: [] } };
 
   // ---------------- cálculos ----------------
   dash.calc('resumo', {
@@ -540,6 +545,20 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       for (const v of vendas) if (v.evento === 'Alto Verão') { i26 += +v.ingressos; r26 += +v.receita; }
       for (const a of av2025) if (+a.dias_para_evento >= ponto) { i25 += +a.ingressos; r25 += +a.receita; }
       return [{ ano: '2026', dias_para_evento: ponto, ingressos: i26, receita: Math.round(r26 * 100) / 100 }, { ano: '2025', dias_para_evento: ponto, ingressos: i25, receita: Math.round(r25 * 100) / 100 }];
+    }
+  });
+
+  dash.calc('comparativo_carna', {
+    inputs: ['vendas', 'carna2026', 'atualizacao'],
+    title: 'CarnaRARA 2027 x 2026 no mesmo ponto (Shotgun)',
+    description: 'Ingressos e receita acumulados na Shotgun até o mesmo número de dias antes da festa (09/02/2027 e 17/02/2026), contado a partir do dia da coleta. A parte do CarnaRARA 2026 vendida em outra plataforma não entra.',
+    fn: (vendas, carna2026, atualizacao) => {
+      const ger = atualizacao && atualizacao[0] ? atualizacao[0].gerado_em.slice(0, 10) : null;
+      const ponto = ger ? Math.round((Date.parse('2027-02-09') - Date.parse(ger)) / 864e5) : 0;
+      let i1 = 0, r1 = 0, i0 = 0, r0 = 0;
+      for (const v of vendas) if (v.evento === 'CarnaRARA') { i1 += +v.ingressos; r1 += +v.receita; }
+      for (const a of carna2026) if (+a.dias_para_evento >= ponto) { i0 += +a.ingressos; r0 += +a.receita; }
+      return [{ ano: '2027', dias_para_evento: ponto, ingressos: i1, receita: Math.round(r1 * 100) / 100 }, { ano: '2026', dias_para_evento: ponto, ingressos: i0, receita: Math.round(r0 * 100) / 100 }];
     }
   });
 
@@ -723,14 +742,17 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
 
   // ---------------- comparativo 2025 x 2026 ----------------
   dash.draw('cmp', (el) => {
-    const a = dash.data('vendas'), b = dash.data('av2025');
+    const CF = el.dataset.cmp === 'c'
+      ? { ev: 'CarnaRARA', base: 'carna2026', festa: '2027-02-09', festaB: '2026-02-17', novo: '2027', velho: '2026', cor: getComputedStyle(el).getPropertyValue('--c-carna').trim() || '#138a3e', corB: '#9a9486', nome: 'CarnaRARA acumulado (Shotgun) por dias até a festa, 2027 contra 2026' }
+      : { ev: 'Alto Verão', base: 'av2025', festa: '2026-12-27', festaB: '2025-12-27', novo: '2026', velho: '2025', cor: '#ff8a1f', corB: el.dataset.cmp === 'av' ? '#c9a88a' : '#9b8aa8', nome: 'Alto Verão acumulado por dias até a festa, 2026 contra 2025' };
+    const a = dash.data('vendas'), b = dash.data(CF.base);
     if (a.status !== 'ok' || b.status !== 'ok') { el.replaceChildren(); el.textContent = (a.status === 'error' || b.status === 'error') ? 'Não foi possível carregar o comparativo.' : '—'; return; }
     el.replaceChildren();
     const st = CMP[el.dataset.cmp] || CMP.g; const metric = st.metric; const months = st.months;
     const keep = (date) => !months.length || months.includes(date.slice(5, 7));
-    const ev26 = Date.parse('2026-12-27'), ev25 = Date.parse('2025-12-27');
+    const ev26 = Date.parse(CF.festa);
     const s26 = new Map(), s25 = new Map();
-    for (const v of a.data) if (v.evento === 'Alto Verão' && keep(v.data)) { const k = Math.round((ev26 - Date.parse(v.data)) / 864e5); s26.set(k, (s26.get(k) || 0) + (+v[metric])); }
+    for (const v of a.data) if (v.evento === CF.ev && keep(v.data)) { const k = Math.round((ev26 - Date.parse(v.data)) / 864e5); s26.set(k, (s26.get(k) || 0) + (+v[metric])); }
     for (const v of b.data) if (keep(v.data)) { const k = +v.dias_para_evento; s25.set(k, (s25.get(k) || 0) + (+v[metric])); }
     const allK = [...s26.keys(), ...s25.keys()];
     if (!allK.length) { el.textContent = 'Sem vendas nos meses escolhidos.'; return; }
@@ -741,7 +763,7 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
     const fmtV = metric === 'receita' ? fBrl : fInt;
     const W = Math.max(280, el.clientWidth), H = Math.max(220, el.clientHeight || 220), m = { t: 12, r: 64, b: 26, l: 8 };
     const ymax = d3.max([...l26, ...l25], (d) => d.v) || 1;
-    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Alto Verão acumulado por dias até a festa, 2026 contra 2025');
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', CF.nome);
     const y = d3.scaleLinear().domain([0, ymax]).nice(4).range([H - m.b, m.t]); const yt = y.ticks(4);
     const tmp = svg.append('g').attr('class', 'ax').append('text').text(fmtV(yt[yt.length - 1])); m.l = Math.ceil(tmp.node().getComputedTextLength()) + 10; tmp.remove();
     const x = d3.scaleLinear().domain([kmax, kmin]).range([m.l, W - m.r]);
@@ -750,17 +772,17 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
     const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / 70))).filter((t) => Number.isInteger(t));
     svg.append('g').attr('class', 'ax').selectAll('text').data(xt).join('text').attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d === 0 ? 'festa' : d + 'd');
     const line = d3.line().x((d) => x(d.k)).y((d) => y(d.v));
-    const c25 = el.dataset.cmp === 'av' ? '#c9a88a' : '#9b8aa8';
+    const c25 = CF.corB;
     svg.append('path').datum(l25).attr('fill', 'none').attr('stroke', c25).attr('stroke-width', 2).attr('stroke-dasharray', '4 3').attr('d', line);
-    svg.append('path').datum(l26).attr('fill', 'none').attr('stroke', '#ff8a1f').attr('stroke-width', 2.5).attr('d', line);
+    svg.append('path').datum(l26).attr('fill', 'none').attr('stroke', CF.cor).attr('stroke-width', 2.5).attr('d', line);
     const end = (l, c, lbl) => { const p = l[l.length - 1]; if (!p) return; svg.append('circle').attr('cx', x(p.k)).attr('cy', y(p.v)).attr('r', 4).attr('fill', c); svg.append('text').attr('x', x(p.k) + 6).attr('y', y(p.v) + 4).attr('fill', c).style('font', '11px var(--mono)').text(lbl); };
-    end(l25, c25, '2025'); end(l26, '#ff8a1f', '2026');
+    end(l25, c25, CF.velho); end(l26, CF.cor, CF.novo);
     const tip = tipBox(el);
     const show = (ev) => {
       const sc = W / svg.node().getBoundingClientRect().width; const [px] = d3.pointer(ev, svg.node());
       const k = Math.round(x.invert(px)); const v26 = l26.find((d) => d.k === k), v25 = l25.find((d) => d.k === k);
       tip.replaceChildren(); const hd = document.createElement('div'); hd.textContent = k === 0 ? 'Dia da festa' : k + ' dias antes'; tip.appendChild(hd);
-      for (const [lbl, vv, c] of [['2026', v26, '#ff8a1f'], ['2025', v25, c25]]) { const r = document.createElement('div'); const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = c; const bb = document.createElement('b'); bb.textContent = vv ? fmtV(vv.v) : '—'; r.append(dot, lbl + ' ', bb); tip.appendChild(r); }
+      for (const [lbl, vv, c] of [[CF.novo, v26, CF.cor], [CF.velho, v25, c25]]) { const r = document.createElement('div'); const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = c; const bb = document.createElement('b'); bb.textContent = vv ? fmtV(vv.v) : '—'; r.append(dot, lbl + ' ', bb); tip.appendChild(r); }
       tip.hidden = false; const bx = el.getBoundingClientRect();
       tip.style.left = Math.max(0, Math.min(bx.width - tip.offsetWidth, x(k) / sc - tip.offsetWidth / 2)) + 'px'; tip.style.top = '0px';
     };
