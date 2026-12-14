@@ -22,6 +22,9 @@ def fim_semana2(d):  # RARA Weekend 2: 27 a 30/11/2026
     return {"2026-11-27": "Sexta 27/11 · R$ 50 off", "2026-11-28": "Sáb e dom 28–29/11 · R$ 40 off",
             "2026-11-29": "Sáb e dom 28–29/11 · R$ 40 off", "2026-11-30": "Segunda 30/11 · R$ 30 off"}.get(d)
 
+def special_weekend(d):  # RARA Special Weekend: 12 e 13/12/2026, qualquer ingresso
+    return {"2026-12-12": ("Sábado 12/12 · R$ 50 off", 50), "2026-12-13": ("Domingo 13/12 · R$ 40 off", 40)}.get(d)
+
 rows = []
 # ---------- Alto Verão 2026 · Ticketmaster ----------
 round_price = {}
@@ -42,6 +45,8 @@ for m in TM:
         camp, parte = "RARA Weekend 1", "Sáb e dom 14–15/11 · sem taxa"
     elif re.match(r"Black Friday RARA", rate, re.I) and fim_semana2(d):
         camp, parte = "RARA Weekend 2", fim_semana2(d)
+    elif re.fullmatch(r"PROMO 1[23]/12", rate, re.I) and special_weekend(d):
+        camp, parte = "RARA Special Weekend", special_weekend(d)[0]; full = unit + special_weekend(d)[1]
     p = m["purchase"]; aff = (p.get("affiliate") or {}).get("code")
     code = (aff or p.get("passcode") or "").strip().upper()
     orig = "Afiliado Ticketmaster" if aff else ("Código de acesso" if code else "")
@@ -55,7 +60,7 @@ for m in TM:
 regular = {}
 for tag in ("carna",):
     for t in S[tag]:
-        if not re.search(r"DESCONTO", t["deal_title"]): regular[t["deal_title"]] = t["deal_price"] / 100
+        if not re.search(r"DESCONTO|SPECIAL", t["deal_title"]): regular[t["deal_title"]] = t["deal_price"] / 100
 for tag, venda in (("carna", "Venda normal"), ("carna_ff", "Friends & Family")):
     for t in S[tag]:
         if t["ticket_status"] != "valid": continue
@@ -65,9 +70,12 @@ for tag, venda in (("carna", "Venda normal"), ("carna_ff", "Friends & Family")):
         full = price + int(disc.group(1)) if disc else price
         camp = parte = ""
         if disc and fim_semana2(d): camp, parte = "RARA Weekend 2", fim_semana2(d)
+        spec = re.search(r"SPECIAL 1[23]\.+12", title, re.I) and special_weekend(d)
+        if spec: camp, parte = "RARA Special Weekend", spec[0]; full = price + spec[1]
         lote = "Friends & Family" if venda != "Venda normal" else re.split(r"\s:\s", re.sub(r"\s*R\$\d+ DE DESCONTO", "", title))[-1].strip()
         lote = re.sub(r"ROUND\s?0?(\d+)", lambda m: "ROUND 0" + m.group(1), lote)
         if disc: lote = lote + " · Black Friday"
+        if re.match(r"SPECIAL", lote, re.I): lote = "Special Weekend"
         src = t.get("utm_source") or ""
         code = ("COMISSÁRIO " + src.split("-")[1]) if src.startswith("promoter-") else ""
         rows.append(dict(evento="CarnaRARA", plataforma="Shotgun", data=d, momento=lt.isoformat(timespec="minutes"),

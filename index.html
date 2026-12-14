@@ -399,13 +399,15 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
 
       <div class="sec-h"><h2><span class="slashes">//</span>Campanhas</h2><p>Quanto deixamos na mesa é o preço cheio do lote menos o preço pago, somado</p></div>
       <div class="grid2">
+        <div class="card camp" id="av-special"><div class="card-h"><h3>RARA Special Weekend</h3><span class="pill">12–13/12 · qualquer ingresso: sáb R$ 50 off, dom R$ 40 off</span></div>
+          <div class="camp-k"><div><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="receita" data-where="chave=RARA%20Special%20Weekend%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>vendido</span></div><div><b data-draw="kpi" data-fmt="int" data-source="campanhas" data-field="ingressos" data-where="chave=RARA%20Special%20Weekend%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>ingressos</span></div><div class="warn"><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="na_mesa" data-where="chave=RARA%20Special%20Weekend%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>deixado na mesa</span></div></div>
+          <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Special Weekend" data-evento="Alto Verão"></tbody></table></div></div>
         <div class="card camp" id="av-weekend1"><div class="card-h"><h3>RARA Weekend 1</h3><span class="pill">13–15/11 · sexta 20% off, sáb e dom sem taxa</span></div>
           <div class="camp-k"><div><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="receita" data-where="chave=RARA%20Weekend%201%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>vendido</span></div><div><b data-draw="kpi" data-fmt="int" data-source="campanhas" data-field="ingressos" data-where="chave=RARA%20Weekend%201%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>ingressos</span></div><div class="warn"><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="na_mesa" data-where="chave=RARA%20Weekend%201%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>deixado na mesa</span></div></div>
           <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Weekend 1" data-evento="Alto Verão"></tbody></table></div></div>
         <div class="card camp" id="av-weekend2"><div class="card-h"><h3>RARA Weekend 2</h3><span class="pill">27–30/11 · R$ 50, 40 e 30 off</span></div>
           <div class="camp-k"><div><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="receita" data-where="chave=RARA%20Weekend%202%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>vendido</span></div><div><b data-draw="kpi" data-fmt="int" data-source="campanhas" data-field="ingressos" data-where="chave=RARA%20Weekend%202%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>ingressos</span></div><div class="warn"><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="na_mesa" data-where="chave=RARA%20Weekend%202%7CAlto%20Ver%C3%A3o%7CTotal">—</b><span>deixado na mesa</span></div></div>
-          <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Weekend 2" data-evento="Alto Verão"></tbody></table></div>
-          <span class="note">Campanha em andamento: sábado, domingo e segunda entram na próxima atualização.</span></div>
+          <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Weekend 2" data-evento="Alto Verão"></tbody></table></div></div>
       </div>
 
       <div class="card" id="av-codigos"><div class="card-h"><h3>Vendas por código e afiliado</h3><span class="note">Código digitado na Ticketmaster ou link de afiliado</span></div>
@@ -471,10 +473,12 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
       </div>
 
       <div class="sec-h"><h2><span class="slashes">//</span>Campanhas</h2><p>Quanto deixamos na mesa é o preço cheio do lote menos o preço pago, somado</p></div>
+      <div class="card camp" id="c-special"><div class="card-h"><h3>RARA Special Weekend</h3><span class="pill">12–13/12 · qualquer ingresso: sáb R$ 50 off, dom R$ 40 off</span></div>
+          <div class="camp-k"><div><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="receita" data-where="chave=RARA%20Special%20Weekend%7CCarnaRARA%7CTotal">—</b><span>vendido</span></div><div><b data-draw="kpi" data-fmt="int" data-source="campanhas" data-field="ingressos" data-where="chave=RARA%20Special%20Weekend%7CCarnaRARA%7CTotal">—</b><span>ingressos</span></div><div class="warn"><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="na_mesa" data-where="chave=RARA%20Special%20Weekend%7CCarnaRARA%7CTotal">—</b><span>deixado na mesa</span></div></div>
+          <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Special Weekend" data-evento="CarnaRARA"></tbody></table></div></div>
       <div class="card camp" id="c-weekend2"><div class="card-h"><h3>RARA Weekend 2</h3><span class="pill">27–30/11 · R$ 50, 40 e 30 off</span></div>
         <div class="camp-k"><div><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="receita" data-where="chave=RARA%20Weekend%202%7CCarnaRARA%7CTotal">—</b><span>vendido</span></div><div><b data-draw="kpi" data-fmt="int" data-source="campanhas" data-field="ingressos" data-where="chave=RARA%20Weekend%202%7CCarnaRARA%7CTotal">—</b><span>ingressos</span></div><div class="warn"><b data-draw="kpi" data-fmt="brl" data-source="campanhas" data-field="na_mesa" data-where="chave=RARA%20Weekend%202%7CCarnaRARA%7CTotal">—</b><span>deixado na mesa</span></div></div>
-        <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Weekend 2" data-evento="CarnaRARA"></tbody></table></div>
-        <span class="note">Campanha em andamento: sábado, domingo e segunda entram na próxima atualização.</span></div>
+        <div class="tbl-wrap"><table class="t" data-source="campanhas" data-row-key="chave"><thead><tr><th data-field="parte">Dia e condição</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Retorno</th><th class="n" data-field="na_mesa">Na mesa</th></tr></thead><tbody data-draw="camp" data-campanha="RARA Weekend 2" data-evento="CarnaRARA"></tbody></table></div></div>
 
       <div class="card" id="c-codigos"><div class="card-h"><h3>Vendas por comissário</h3><span class="note">Links de comissário da Shotgun, com o nome do promoter</span></div>
         <div class="tbl-wrap"><table class="t" data-source="codigos" data-row-key="chave"><thead><tr><th data-field="codigo">Comissário</th><th data-field="origem">Origem</th><th class="n" data-field="ingressos">Ingressos</th><th class="n" data-field="receita">Receita</th><th class="n" data-field="desconto">Desconto dado</th></tr></thead><tbody data-draw="codigos" data-evento="CarnaRARA"></tbody></table></div></div>
@@ -559,17 +563,19 @@ table.t tr.tot td { font-weight: 600; border-bottom: 0; }
 
   dash.calc('campanhas', {
     inputs: ['vendas'],
-    title: 'Campanhas RARA Weekend',
+    title: 'Campanhas RARA Weekend e Special Weekend',
     description: 'Ingressos, retorno e valor deixado na mesa (preço cheio do lote menos o preço pago) por dia de cada campanha.',
     fn: (vendas) => {
       const PARTES = [
         ['RARA Weekend 1', 'Alto Verão', 'Sexta 13/11 · 20% off'], ['RARA Weekend 1', 'Alto Verão', 'Sáb e dom 14–15/11 · sem taxa'],
         ['RARA Weekend 2', 'Alto Verão', 'Sexta 27/11 · R$ 50 off'], ['RARA Weekend 2', 'Alto Verão', 'Sáb e dom 28–29/11 · R$ 40 off'], ['RARA Weekend 2', 'Alto Verão', 'Segunda 30/11 · R$ 30 off'],
-        ['RARA Weekend 2', 'CarnaRARA', 'Sexta 27/11 · R$ 50 off'], ['RARA Weekend 2', 'CarnaRARA', 'Sáb e dom 28–29/11 · R$ 40 off'], ['RARA Weekend 2', 'CarnaRARA', 'Segunda 30/11 · R$ 30 off']];
+        ['RARA Weekend 2', 'CarnaRARA', 'Sexta 27/11 · R$ 50 off'], ['RARA Weekend 2', 'CarnaRARA', 'Sáb e dom 28–29/11 · R$ 40 off'], ['RARA Weekend 2', 'CarnaRARA', 'Segunda 30/11 · R$ 30 off'],
+        ['RARA Special Weekend', 'Alto Verão', 'Sábado 12/12 · R$ 50 off'], ['RARA Special Weekend', 'Alto Verão', 'Domingo 13/12 · R$ 40 off'],
+        ['RARA Special Weekend', 'CarnaRARA', 'Sábado 12/12 · R$ 50 off'], ['RARA Special Weekend', 'CarnaRARA', 'Domingo 13/12 · R$ 40 off']];
       const m = new Map();
       const add = (c, e, p) => { const k = c + '|' + e + '|' + p; if (!m.has(k)) m.set(k, { chave: k, campanha: c, evento: e, parte: p, ingressos: 0, receita: 0, na_mesa: 0, receita_cheia: 0 }); return m.get(k); };
       for (const [c, e, p] of PARTES) add(c, e, p);
-      for (const [c, e] of [['RARA Weekend 1', 'Alto Verão'], ['RARA Weekend 2', 'Alto Verão'], ['RARA Weekend 2', 'CarnaRARA']]) add(c, e, 'Total');
+      for (const [c, e] of [['RARA Weekend 1', 'Alto Verão'], ['RARA Weekend 2', 'Alto Verão'], ['RARA Weekend 2', 'CarnaRARA'], ['RARA Special Weekend', 'Alto Verão'], ['RARA Special Weekend', 'CarnaRARA']]) add(c, e, 'Total');
       for (const v of vendas) {
         if (!v.campanha) continue;
         for (const p of [v.campanha_parte, 'Total']) {
