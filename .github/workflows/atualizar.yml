@@ -37,6 +37,7 @@ jobs:
             rm -f /tmp/pk.pem
           fi
           python3 -I scripts/build.py /tmp/raw /tmp/out "$(TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M)"
+          python3 -I scripts/reportei_seth.py /tmp/out
           python3 -I scripts/bundle.py /tmp/out /tmp/manual.json
           python3 scripts/cofre.py fechar /tmp/out/bundle.json data/bundle.enc.json
       - name: Publicar
